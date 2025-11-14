@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <title>Thank You!</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <div class="card">
+    {% if rsvp == 'Yes' %}
+      <h1>🎉 Thank You!</h1>
+      <p class="tagline">We're excited to celebrate with you at {{ config.get('HOST_NAME', 'our graduate') }}'s grad party on {{ config.get('EVENT_DATE', 'the big day') }}!</p>
+    {% else %}
+      <h1>Thank You</h1>
+      <p class="tagline">We're sorry you can't make it to {{ config.get('HOST_NAME', 'our graduate') }}'s grad party. We'll miss you!</p>
+    {% endif %}
+
+    <!-- Event details section -->
+    <div class="event-details">
+      <p><strong>Date:</strong> {{ config.get('EVENT_DATE', 'TBD') }}, {{ config.get('EVENT_TIME', 'TBD') }}</p>
+      <p>
+        <strong>Location:</strong>
+        <a href="https://www.google.com/maps/search/?api=1&query={{ config.get('EVENT_LOCATION', '').replace(' ', '+') }}"
+           target="_blank" rel="noopener" style="color: #00bcd4; text-decoration: underline;">
+          {{ config.get('EVENT_LOCATION', 'TBD') }}
+        </a>
+      </p>
+    </div>
+
+    <div class="confirmation-details">
+      <p>Family Name: {{ family_name }}</p>
+      <p>Attending: {{ rsvp }}</p>
+      {% if rsvp == 'Yes' %}
+        <p>Number of Guests: {{ attendees }}</p>
+      {% endif %}
+    </div>
+
+    <a href="/" class="button">Return Home</a>
+  </div>
+
+  {% if rsvp == 'Yes' %}
+  <!-- Balloons - only show for positive RSVPs -->
+  <div class="balloon-container">
+    <div class="balloon gold" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="balloon black" style="left: 30%; animation-delay: 1s;"></div>
+    <div class="balloon gold" style="left: 70%; animation-delay: 2s;"></div>
+    <div class="balloon black" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="balloon gold" style="left: 85%; animation-delay: 4s;"></div>
+  </div>
+  {% endif %}
+
+  <div class="credit-box">Created by Kevin Vargas</div>
+</body>
+</html>

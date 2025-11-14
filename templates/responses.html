@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <title>RSVP Responses</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <div class="card">
+    <h1>🎓 Grad Party RSVP Responses</h1>
+    <div class="event-details">
+      <p><strong>Date:</strong> {{ config.get('EVENT_DATE', 'TBD') }}, {{ config.get('EVENT_TIME', 'TBD') }}</p>
+      <p><strong>Location:</strong> {{ config.get('EVENT_LOCATION', 'TBD') }}</p>
+    </div>
+
+    <div class="responses-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Guest List:</h2>
+        <a href="/logout" class="button" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Logout</a>
+      </div>
+      <table class="responses-table">
+        <thead>
+          <tr>
+            <th>Family</th>
+            <th>Attending</th>
+            <th>Guests</th>
+            <th>Submitted</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for response in responses %}
+          <tr>
+            <td>{{ response[2] }}</td>
+            <td>{{ response[1] }}</td>
+            <td>{{ response[3] }}</td>
+            <td>{{ response[4] }}</td>
+            <td>
+              <form action="/delete/{{ response[0] }}" method="POST" style="display: inline;">
+                <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this response?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="total-guests">Total Attendees: {{ total_attendees }}</p>
+    </div>
+
+    <a href="/" class="button">Return Home</a>
+  </div>
+
+  <div class="credit-box">Created by Kevin Vargas</div>
+</body>
+</html>

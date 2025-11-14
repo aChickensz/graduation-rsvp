@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <a href="/" class="home-button" id="homeButton">🏠︎</a>
+
+  <div class="card">
+    <h1>🔒 Admin Access</h1>
+    <p class="tagline">Enter password to view responses</p>
+
+    {% if error %}
+    <div style="background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 8px; margin-bottom: 20px;">
+      Incorrect password. Please try again.
+    </div>
+    {% endif %}
+
+    <form action="/responses" method="POST" class="form">
+      <label>
+        Password:
+        <input type="password" name="password" required autofocus>
+      </label>
+
+      <button type="submit" class="confetti-button">Login</button>
+    </form>
+  </div>
+
+  <div class="credit-box">Created by Kevin Vargas</div>
+</body>
+</html>

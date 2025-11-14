@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <title>Graduation Celebration</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="{{ config.get('HOST_NAME', 'Graduate') }} - Graduation Celebration">
+  <meta property="og:description" content="Join us in celebrating {{ config.get('HOST_NAME', 'our graduate') }}'s graduation on {{ config.get('EVENT_DATE', 'the big day') }}">
+  <meta property="og:type" content="website">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ config.get('HOST_NAME', 'Graduate') }} - Graduation Celebration">
+  <meta name="twitter:description" content="Join us in celebrating {{ config.get('HOST_NAME', 'our graduate') }}'s graduation on {{ config.get('EVENT_DATE', 'the big day') }}">
+  <meta name="twitter:image" content="{{ url_for('static', filename='img2.png', _external=True) }}">
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <div class="card invitation-card">
+    <img src="/static/img.png" alt="Graduate" class="diploma-img">
+    
+    <h1>🎓 {{ config.get('HOST_NAME', 'Graduate Name') }}</h1>
+    <p class="tagline">is graduating!</p>
+
+    <div class="invitation-content">
+      <p class="invitation-text">You are cordially invited to celebrate this milestone</p>
+      
+      <div class="event-details">
+        <p><strong>Date:</strong> {{ config.get('EVENT_DATE', 'TBD') }}</p>
+        <p><strong>Time:</strong> {{ config.get('EVENT_TIME', 'TBD') }}</p>
+        <p>
+          <strong>Location:</strong>
+          <a href="https://www.google.com/maps/search/?api=1&query={{ config.get('EVENT_LOCATION', '').replace(' ', '+') }}"
+             target="_blank" rel="noopener">
+            {{ config.get('EVENT_LOCATION', 'TBD') }}
+          </a>
+        </p>
+      </div>
+
+      <div class="invitation-footer">
+        <p>Join us for food, drinks, and celebration!</p>
+        <a href="/rsvp" class="button">RSVP Now</a>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div class="credit-box">Created by Kevin Vargas</div>
+</body>
+</html>

@@ -1,0 +1,503 @@
+/* Reset / base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lora:wght@400;500&display=swap');
+
+body, html {
+  height: 100%;
+  font-family: 'Lora', serif;
+  color: #96745a;
+  background: #121212;
+  overflow-x: hidden;
+}
+
+/* Aesthetic background */
+.backdrop {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #F5F1E6, #E8D5B5);
+  background-size: 400% 400%;
+  animation: gradientFlow 20s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glass card */
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  border: 2px solid #B8A17A;
+  box-shadow: 0 4px 20px rgba(44, 24, 16, 0.15);
+  padding: 2rem;
+  margin: 5% auto;
+  max-width: 500px;
+  width: 90vw;
+  min-width: 0;
+  position: relative;
+  text-align: center;
+}
+
+/* Unlimited width for responses page */
+body:has(.responses-container) .card {
+  max-width: none;
+  width: 95vw;
+}
+
+/* Profile image */
+.diploma-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid #B8A17A;
+  box-shadow: 0 4px 12px rgba(44, 24, 16, 0.1);
+}
+
+/* Headings and taglines */
+.card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #96745a;
+}
+
+.card .tagline {
+  font-size: 1rem;
+  color: #7D8B74;
+  margin-bottom: 1.5rem;
+}
+
+/* Form styles */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form label {
+  text-align: left;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #96745a;
+}
+
+.form input,
+.form select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #B8A17A;
+  background-color: #F5F1E6;
+  color: #2C1810;
+  transition: all 0.2s ease;
+}
+
+.form input:focus,
+.form select:focus {
+  border-color: #B8A17A;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(184, 161, 122, 0.2);
+}
+
+/* Button */
+button {
+  background-color: #B8A17A;
+  color: #F5F1E6;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Playfair Display', serif;
+}
+
+button:hover {
+  background-color: #4A3728;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 24, 16, 0.15);
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .card {
+    margin: 10% 2%;
+    
+    width: 98vw;
+    max-width: 98vw;
+  }
+}
+/* Add to the end of styles.css */
+.confirmation-details {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+.confirmation-details p {
+  margin-bottom: 0.5rem;
+}
+
+.button {
+  display: inline-block;
+  background-color: #00bcd4;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.button:hover {
+  background-color: #0097a7;
+}
+/* Add these to your existing styles.css */
+.event-details {
+  background: rgba(184, 161, 122, 0.1);
+  padding: 1.2rem;
+  border-radius: 8px;
+  margin: 1rem 0 2rem;
+  text-align: center;
+  border: 1px solid rgba(184, 161, 122, 0.3);
+}
+
+.event-details p {
+  margin: 0.5rem 0;
+  color: #96745a;
+}
+
+.event-details a {
+  color: #B8A17A;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.event-details a:hover {
+  color: #4A3728;
+  text-decoration: underline;
+}
+
+.responses-container {
+  margin-top: 2rem;
+}
+
+.responses-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+}
+
+.responses-table th, .responses-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+.responses-table th {
+  background-color: rgba(0, 188, 212, 0.2);
+  color: #00bcd4;
+  font-weight: 500;
+}
+
+.responses-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.responses-table td:nth-child(4) {
+  font-size: 0.9rem;
+  color: #96745a;
+  white-space: nowrap;
+}
+
+.total-guests {
+  font-weight: bold;
+  text-align: right;
+  margin-top: 1rem;
+  color: #00bcd4;
+}
+
+
+/* Add to .card in CSS */
+.card::after {
+  content: "🎓";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #121212;
+  padding: 0 10px;
+}
+/* Update button hover */
+button:hover, .button:hover {
+  background-color: #ffd700;
+  color: #000;
+  box-shadow: 0 0 15px gold;
+}
+.form input:focus, 
+.form select:focus {
+  border-color: gold;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.3);
+}
+.confetti-button {
+  position: relative;
+  overflow: hidden;
+}
+.confetti-button:active::after {
+  content: "🎊🎉";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  animation: confettiBurst 0.5s;
+}
+.card {
+  background: 
+    linear-gradient(to right, #121212 20px, transparent 20px, transparent calc(100% - 20px), #121212 calc(100% - 20px)),
+    linear-gradient(to bottom, #121212 20px, transparent 20px, transparent calc(100% - 20px), #121212 calc(100% - 20px)),
+    rgba(255, 255, 255, 0.05);
+  background-size: 100% 100%;
+}
+@media (max-width: 480px) {
+  .balloon {
+    width: 40px;
+    height: 60px;
+  }
+}
+
+
+/* BALLOON ANIMATIONS - REPLACE EXISTING */
+@keyframes float {
+  0% { 
+    transform: translateY(0) translateX(-10px) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) translateX(10px) scale(1);
+  }
+  100% { 
+    transform: translateY(-100vh) translateX(10px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.balloon-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* Only viewport height */
+  pointer-events: none;
+  
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  bottom: 0;
+  border-radius: 50%;
+  animation: float 6s linear infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.balloon:before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 2px;
+  height: 40px;
+  background: rgba(0,0,0,0.2);
+  transform: translateX(-50%);
+}
+
+.balloon.gold {
+  background: radial-gradient(circle at 30% 30%, #fff, #ffd700);
+}
+
+.balloon.black {
+  background: radial-gradient(circle at 30% 30%, #555, #000);
+}
+/* Credit box */
+.credit-box {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #96745a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Times New Roman", Times, serif;
+  z-index: 1000;
+}
+
+/* Delete button */
+.delete-button {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #ff4444;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 0, 0, 0.2);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: rgba(255, 0, 0, 0.2);
+  color: #ff6666;
+}
+
+/* Invitation specific styles */
+.invitation-card {
+  max-width: 500px;
+  padding: 3rem 2rem;
+}
+
+.invitation-content {
+  margin-top: 2rem;
+}
+
+.invitation-text {
+  font-size: 1.2rem;
+  color: #96745a;
+  margin-bottom: 2rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+.invitation-footer {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.invitation-footer p {
+  margin-bottom: 1.5rem;
+  color: #96745a;
+}
+
+/* Pulsing glow animation for RSVP button */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(184, 161, 122, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(184, 161, 122, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(184, 161, 122, 0.2);
+  }
+}
+
+.invitation-footer .button {
+  animation: pulseGlow 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.invitation-footer .button:hover {
+  animation: none;
+  box-shadow: 0 0 15px rgba(184, 161, 122, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Language toggle */
+.language-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.9rem;
+}
+
+.lang-link {
+  color: #96745a;
+  text-decoration: none;
+  padding: 4px 8px;
+  border: 1px solid rgba(184, 161, 122, 0.3);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.lang-link:hover {
+  background: rgba(184, 161, 122, 0.1);
+  color: #4A3728;
+}
+
+/* Home button */
+.home-button {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  font-size: 1.2rem;
+  color: #96745a;
+  text-decoration: none;
+  padding: 4px 8px;
+  border: 1px solid rgba(184, 161, 122, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  transform: translateY(0);
+}
+
+.home-button:hover {
+  background: rgba(184, 161, 122, 0.1);
+  color: #4A3728;
+  transform: translateY(-1px) !important;
+}
+
+/* Spanish version specific styles */
+html[lang="es"] .card h1 {
+  color: #b38969;
+  font-size: 2.5rem;
+}
+
+html[lang="es"] .card .tagline {
+  color: #b38969;
+  font-size: 1.3rem;
+}
+
+html[lang="es"] .invitation-text {
+  color: #b38969;
+  font-size: 1.4rem;
+}
+
+html[lang="es"] .event-details p,
+html[lang="es"] .event-details strong {
+  color: #b38969;
+  font-size: 1.2rem;
+}
+
+html[lang="es"] .event-details {
+  background: rgba(184, 161, 122, 0.15);
+  border: 1px solid rgba(184, 161, 122, 0.4);
+}
+
+html[lang="es"] .event-details a {
+  color: #b38969;
+  font-size: 1.2rem;
+}
+
+html[lang="es"] .event-details a:hover {
+  color: #c49a7a;
+}

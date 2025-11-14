@@ -1,0 +1,19 @@
+services:
+  graduation-app:
+    image: python:3.9-slim
+    container_name: graduation-rsvp
+    restart: always
+    ports:
+      - "${PORT:-10110}:${PORT:-10110}"
+    volumes:
+      - ./:/app
+      - rsvp-data:/app/data
+    working_dir: /app
+    env_file:
+      - .env
+    command: >
+      sh -c "pip install --no-cache-dir flask flask-mail python-dotenv &&
+             python app.py"
+
+volumes:
+  rsvp-data:
